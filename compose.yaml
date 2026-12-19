@@ -1,0 +1,12 @@
+# Local Postgres for development and tests: `docker compose up -d`.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports: ['5432:5432']
+    volumes:
+      - ./tools/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - strboard-pg:/var/lib/postgresql/data
+volumes:
+  strboard-pg:

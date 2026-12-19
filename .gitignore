@@ -1,0 +1,12 @@
+node_modules
+/build
+/.react-router
+/test-results
+/playwright-report
+/coverage
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Claude outputs/

@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/*
+ * Every colour, font, radius and duration Strboard uses. Components read these
+ * through Tailwind utilities (bg-ink, text-star-teal, font-display); the sky
+ * reads the same palette from app/theme/palette.ts, which mirrors it.
+ */
+@theme {
+  --color-*: initial;
+  --color-void: #000000;
+  --color-ink: #212529;
+  --color-dust: #6c757d;
+  --color-haze: #adb5bd;
+  --color-mist: #e9ecef;
+  --color-snow: #f8f9fa;
+
+  --color-star-cream: #fdf5ef;
+  --color-star-teal: #83cdc5;
+  --color-star-blue: #47a3c6;
+  --color-star-green: #17c778;
+  --color-star-pink: #ff91bd;
+  --color-star-gold: #f8b948;
+  --color-star-red: #fd5621;
+
+  --font-display: 'Newake', 'Techna Sans', system-ui, sans-serif;
+  --font-techna: 'Techna Sans', system-ui, sans-serif;
+  --font-body: 'Ubuntu', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-card: 16px;
+  --radius-bubble: 10px;
+
+  --animate-breathe: breathe 2s ease-in-out infinite alternate;
+  --animate-tick: tick 600ms ease-out;
+  --animate-rise: rise 260ms ease-out;
+
+  @keyframes breathe {
+    from { transform: scale(1); opacity: 0.85; }
+    to { transform: scale(1.12); opacity: 1; }
+  }
+  @keyframes tick {
+    from { transform: translateY(-0.4em); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes rise {
+    from { transform: translateY(6px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+
+@font-face {
+  font-family: 'Newake';
+  src: url('/fonts/Newake.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Techna Sans';
+  src: url('/fonts/TechnaSans-Regular.otf') format('opentype');
+  font-display: swap;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: var(--color-void);
+    color: var(--color-snow);
+    font-family: var(--font-body);
+  }
+
+  button,
+  [role='button'],
+  a {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-star-teal);
+    outline-offset: 2px;
+  }
+
+  textarea {
+    resize: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-breathe: none;
+    --animate-tick: none;
+    --animate-rise: none;
+  }
+}
