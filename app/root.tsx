@@ -11,7 +11,6 @@ export const middleware: Route.MiddlewareFunction[] = [
 
 export const links: Route.LinksFunction = () => [
   { rel: 'icon', href: '/stars/4ptstar.png', type: 'image/png' },
-  { rel: 'preload', href: '/fonts/TechnaSans-Regular.otf', as: 'font', type: 'font/otf', crossOrigin: 'anonymous' },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -40,12 +39,12 @@ export default function App() {
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const lost = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <main className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center font-techna">
-      <h1 className="font-display text-4xl">{lost ? 'Lost in space' : 'Something broke up here'}</h1>
+    <main className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center font-term text-xl">
+      <h1 className="font-display text-5xl text-star-cream [text-shadow:3px_3px_0_var(--color-star-blue)]">{lost ? 'Lost in space' : 'Something broke up here'}</h1>
       <p className="max-w-md text-haze">
         {lost ? "There's nothing at this spot in the sky." : 'The stars are realigning. Try again in a moment.'}
       </p>
-      <a className="text-star-blue hover:text-snow" href="/">
+      <a className="bevel px-3 py-2 font-pixel text-xs" href="/">
         Back to the sky
       </a>
     </main>

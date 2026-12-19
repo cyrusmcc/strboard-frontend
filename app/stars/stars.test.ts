@@ -41,13 +41,25 @@ describe('reading stars', () => {
     ]);
     const detail = await findStar(services.db, parent);
     expect(detail?.replies.map((r) => r.id).sort()).toEqual([a, b].sort());
+    expect(detail?.replyCount).toBe(2);
+  });
+
+  it('counts every reply even when only the newest are listed', async () => {
+    const [parent] = await seedStars(services, [{ content: 'which city are you from?' }]);
+    const cities = ['lisbon', 'denver', 'taiz', 'victoria', 'halifax', 'cuernavaca', 'fort worth', 'sao paulo'];
+    await seedStars(services, cities.map((c) => ({ content: `${c} here`, replyToId: parent })));
+    const detail = await findStar(services.db, parent);
+    expect(detail?.replies).toHaveLength(6);
+    expect(detail?.replyCount).toBe(8);
   });
 });
 
 describe('sending a star', () => {
   it('puts a clean star in the sky and tells every open sky', async () => {
     const events: unknown[] = [];
-    const stop = services.live.subscribe((e) => events.push(e));
+    const stop = services.live.subscribe((e) => {
+      if (e.type !== 'watchers') events.push(e);
+    });
     const result = await post('the stars look lovely tonight');
     stop();
     expect(result).toMatchObject({ ok: true });
@@ -64,7 +76,9 @@ describe('sending a star', () => {
 
   it('holds a star with a blocked word or personal details, and says nothing different', async () => {
     const events: unknown[] = [];
-    const stop = services.live.subscribe((e) => events.push(e));
+    const stop = services.live.subscribe((e) => {
+      if (e.type !== 'watchers') events.push(e);
+    });
     const rude = await post('well HECK this is a test', { from: '2.2.2.2' });
     const email = await post('write me at someone@example.com', { from: '3.3.3.3' });
     stop();

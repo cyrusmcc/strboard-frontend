@@ -41,12 +41,18 @@ export async function clickStar(page: Page, index: number, linked = false): Prom
 
 let sender = 0;
 
-/** Every test posts from its own made-up address, so rate limits never leak between tests. */
+/**
+ * Every test posts from its own made-up address, so rate limits never leak
+ * between tests. Each project runs in its own worker with this counter back at
+ * zero, so the worker's index is part of the address too.
+ */
 export const test = base.extend<{ sender: undefined }>({
   sender: [
-    async ({ context }, use) => {
+    async ({ context }, use, testInfo) => {
       sender += 1;
-      await context.setExtraHTTPHeaders({ 'x-forwarded-for': `198.51.100.${String(sender % 250)}` });
+      const worker = testInfo.workerIndex;
+      const address = `10.${String(Math.floor(worker / 256) % 256)}.${String(worker % 256)}.${String(sender % 256)}`;
+      await context.setExtraHTTPHeaders({ 'x-forwarded-for': address });
       await use(undefined);
     },
     { auto: true },

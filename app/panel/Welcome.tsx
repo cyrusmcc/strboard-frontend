@@ -1,36 +1,32 @@
 import { ARTICLES, WELCOME } from './content';
 import { TintedStar } from './icons';
 
-export function Welcome({ onOpenArticle, onRandom }: { onOpenArticle: (id: string) => void; onRandom: () => void }) {
+export function Welcome({ onOpenArticle }: { onOpenArticle: (id: string) => void }) {
   return (
     <div className="flex animate-rise flex-col gap-5">
       <p className="leading-relaxed text-mist">{WELCOME}</p>
-      <button
-        type="button"
-        onClick={onRandom}
-        className="self-start rounded-card border border-dust px-3 py-1.5 font-techna text-sm text-snow transition-colors hover:border-star-teal hover:text-star-teal"
-      >
-        Catch a random star
-      </button>
-      <ul className="flex w-full max-w-md flex-col gap-3" aria-label="News">
-        {ARTICLES.map((article, i) => (
-          <li key={article.id}>
-            <button
-              type="button"
-              onClick={() => {
-                onOpenArticle(article.id);
-              }}
-              className="flex h-12 w-full items-center gap-3 rounded-bubble px-3 text-left font-techna text-void"
-              style={{ backgroundColor: `var(--color-star-${i % 2 === 0 ? 'teal' : 'blue'})` }}
-            >
-              <span className="animate-breathe">
-                <TintedStar shape="comet" tint={0} src="/stars/shootstar.png" className="size-7" fill="var(--color-void)" />
-              </span>
-              <span className="truncate pt-0.5 text-sm">{article.title}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-col gap-2">
+        <h2 className="font-pixel text-[10px] text-star-teal">News</h2>
+        <ul className="flex flex-col gap-2" aria-label="News">
+          {ARTICLES.map((article, i) => (
+            <li key={article.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenArticle(article.id);
+                }}
+                className="flex w-full items-center gap-3 border border-rule px-3 py-2 text-left hover:border-star-teal"
+              >
+                <span className="animate-breathe">
+                  <TintedStar shape="comet" tint={i % 2 === 0 ? 1 : 2} src="/stars/shootstar.png" className="size-6" />
+                </span>
+                <span className="min-w-0 flex-1 truncate font-term text-xl text-snow">{article.title}</span>
+                <span className="shrink-0 font-pixel text-[10px] text-haze">{article.date}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

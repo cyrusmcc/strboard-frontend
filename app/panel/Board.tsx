@@ -5,16 +5,18 @@ import type { StarDetail, StarView } from '~/stars/rules';
 import { STAR_SHAPES, STAR_TINTS } from '~/theme/palette';
 import { fetchStar } from './api';
 import { ArticleView } from './ArticleView';
+import { Badges } from './Badges';
 import { Composer } from './Composer';
 import { REPORTED } from './content';
 import { MoreInfo } from './MoreInfo';
 import { Nav } from './Nav';
 import { Reading } from './Reading';
-import { ReportForm } from './ReportForm';
 import { StarCount } from './StarCount';
+import { Ticker } from './Ticker';
 import { useStarQueue } from './useStarQueue';
 import { viewReducer, type Look, type View } from './view';
 import { Welcome } from './Welcome';
+import { Window } from './Window';
 
 export interface BoardProps {
   initialStars: StarView[];
@@ -29,6 +31,25 @@ function initialView({ opened, missing }: BoardProps): View {
   return missing ? { kind: 'missing' } : { kind: 'welcome' };
 }
 
+/** The reading pane's title bar names what it holds, like a file open in a 90s editor. */
+function paneTitle(view: View): string {
+  switch (view.kind) {
+    case 'reading':
+      return `star_${String(view.star.id)}.txt`;
+    case 'compose':
+      return 'new_star.txt';
+    case 'info':
+      return 'more_info.txt';
+    case 'article':
+      return 'news.txt';
+    case 'welcome':
+      return 'readme.txt';
+    case 'missing':
+    case 'empty':
+      return 'guestbook.txt';
+  }
+}
+
 function setUrl(path: string): void {
   // Not a router navigation: the board stays mounted and the sky keeps drifting.
   if (window.location.pathname !== path) window.history.replaceState(window.history.state, '', path);
@@ -40,7 +61,7 @@ export function Board(props: BoardProps) {
   const sky = useRef<SkyHandle>(null);
   const queue = useStarQueue(props.initialStars);
   const lastPick = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-  const total = useLive(props.total, () => {
+  const live = useLive(props.total, () => {
     sky.current?.shootingStar();
   });
 
@@ -94,88 +115,99 @@ export function Board(props: BoardProps) {
     else dispatch({ type: 'home' });
   };
 
+  const random = () => {
+    setAlert(null);
+    const look = randomLook(live.total);
+    void queue.take().then((s) => {
+      if (s) open(s, look, { x: 0, y: 0 });
+      else dispatch({ type: 'empty' });
+    });
+  };
+
+  const infoOpen = view.kind === 'info' || view.kind === 'article';
+
   return (
-    <div className="flex h-dvh w-full items-center justify-center p-[2.5vmin]">
-      <div className="flex h-full w-full max-w-[1200px] flex-col overflow-hidden rounded-card border-[3px] border-ink bg-void md:max-h-[1000px]">
-        <Nav
-          composing={view.kind === 'compose'}
-          onHome={home}
-          onCompose={() => {
-            setAlert(null);
-            dispatch({ type: 'toggle-compose' });
-          }}
-        />
-        <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-          <section className="flex min-h-0 flex-[3] flex-col justify-between overflow-y-auto md:w-1/2 md:flex-none" aria-label="Messages">
-            <div className="flex flex-col gap-4 p-4">
-              {alert && (
-                <p role="status" className="animate-rise font-techna text-sm text-star-teal">
-                  {alert}
-                </p>
-              )}
-              {view.kind === 'welcome' && (
-                <Welcome
-                  onOpenArticle={(id) => {
-                    dispatch({ type: 'open-article', id });
-                  }}
-                  onRandom={() => {
-                    const look = randomLook(total);
-                    void queue.take().then((s) => {
-                      if (s) open(s, look, { x: 0, y: 0 });
-                      else dispatch({ type: 'empty' });
-                    });
-                  }}
-                />
-              )}
-              {view.kind === 'article' && <ArticleView id={view.id} />}
-              {view.kind === 'info' && <MoreInfo />}
-              {view.kind === 'compose' && <Composer replyToId={null} onSent={sent} />}
-              {view.kind === 'missing' && <p className="text-mist">That star has drifted out of reach. Click another one, there are plenty out there.</p>}
-              {view.kind === 'empty' && <p className="text-mist">The sky is quiet tonight. Be the first star!</p>}
-              {view.kind === 'reading' && (
-                <Reading
-                  key={view.star.id}
-                  view={view}
-                  onOpenStar={(id) => void openById(id, view.look, lastPick.current)}
-                  onToggleReply={() => {
-                    dispatch({ type: 'toggle-reply' });
-                  }}
-                  onSent={sent}
-                />
-              )}
-            </div>
-            <footer className="flex flex-col gap-2 p-4">
-              {view.kind === 'reading' && view.reporting && (
-                <ReportForm
-                  starId={view.star.id}
-                  onReported={() => {
-                    dispatch({ type: 'reported' });
-                    setAlert(REPORTED);
-                  }}
-                />
-              )}
-              {view.kind !== 'info' && <StarCount total={total} />}
-              <div className="flex items-end gap-4">
-                <button type="button" className="font-techna text-xs text-star-blue hover:text-snow" onClick={() => {
-                    dispatch({ type: 'toggle-info' });
-                  }}>
-                  {view.kind === 'info' || view.kind === 'article' ? 'Back' : 'More Info'}
-                </button>
-                {view.kind === 'reading' && !view.reported && (
-                  <button type="button" className="font-techna text-xs text-snow opacity-70 hover:opacity-100" onClick={() => {
-                      dispatch({ type: 'toggle-report' });
-                    }}>
-                    Report
-                  </button>
-                )}
-              </div>
-            </footer>
-          </section>
-          <div className="min-h-0 flex-[2] md:w-1/2 md:flex-none">
+    <div className="mx-auto flex h-dvh w-full max-w-[1280px] flex-col gap-3 p-3 md:gap-4 md:p-6">
+      <Nav
+        composing={view.kind === 'compose'}
+        onHome={home}
+        onRandom={random}
+        onCompose={() => {
+          setAlert(null);
+          dispatch({ type: 'toggle-compose' });
+        }}
+      />
+      <div className="flex min-h-0 flex-1 flex-col gap-3 md:flex-row md:gap-4">
+        <Window title={paneTitle(view)} bar="var(--color-star-blue)" label="Messages" className="flex-[3] bg-panel md:w-[min(470px,42%)] md:flex-none">
+          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
+            {alert && (
+              <p role="status" className="animate-rise font-term text-xl text-star-teal">
+                {alert}
+              </p>
+            )}
+            {view.kind === 'welcome' && (
+              <Welcome
+                onOpenArticle={(id) => {
+                  dispatch({ type: 'open-article', id });
+                }}
+              />
+            )}
+            {view.kind === 'article' && <ArticleView id={view.id} />}
+            {view.kind === 'info' && <MoreInfo />}
+            {view.kind === 'compose' && <Composer replyToId={null} onSent={sent} />}
+            {view.kind === 'missing' && <p className="text-mist">That star has drifted out of reach. Click another one, there are plenty out there.</p>}
+            {view.kind === 'empty' && <p className="text-mist">The sky is quiet tonight. Be the first star!</p>}
+            {view.kind === 'reading' && (
+              <Reading
+                key={view.star.id}
+                view={view}
+                onOpenStar={(id) => void openById(id, view.look, lastPick.current)}
+                onToggleReply={() => {
+                  dispatch({ type: 'toggle-reply' });
+                }}
+                onToggleReport={() => {
+                  dispatch({ type: 'toggle-report' });
+                }}
+                onReported={() => {
+                  dispatch({ type: 'reported' });
+                  setAlert(REPORTED);
+                }}
+                onSent={sent}
+              />
+            )}
+          </div>
+        </Window>
+        <Window
+          title="sky.exe . click a star"
+          bar="var(--color-star-pink)"
+          label="Sky"
+          status={
+            <span className="flex items-center gap-1">
+              <span aria-hidden="true" className="size-1.5 animate-blink bg-void" />
+              live
+            </span>
+          }
+          className="flex-[2] bg-void md:flex-1"
+        >
+          <div className="min-h-0 flex-1">
             <StarSky ref={sky} seed={props.seed} onPick={(p) => void pick(p)} />
           </div>
-        </div>
+        </Window>
       </div>
+      <footer className="flex items-center gap-3">
+        <StarCount total={live.total} />
+        <div className="hidden min-w-0 flex-1 md:flex">
+          <Ticker live={live} />
+        </div>
+        <div className="ml-auto md:ml-0">
+          <Badges
+            infoOpen={infoOpen}
+            onInfo={() => {
+              dispatch({ type: 'toggle-info' });
+            }}
+          />
+        </div>
+      </footer>
     </div>
   );
 }

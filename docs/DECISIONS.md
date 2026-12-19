@@ -18,12 +18,16 @@ Why Strboard is built the way it is. Add a row when a decision changes; never de
 | 2026-12-19 | Domain strboard.icdtea.com for now | Cyrus no longer holds strboard.io. |
 | 2026-12-19 | Contact: @icdteas and dev@cyrusmcc.com | Cyrus's call. |
 | 2026-12-19 | tsx is a runtime dependency | Migrations run with it at container start. |
+| 2026-12-19 | The look is "old web, new sky": bevelled 90s windows, an LCD hit counter, a ticker and 88x31 badges around the same sky | Cyrus picked it from three directions (a glow-up of 2022, this, an observatory chart). It leans into the guestbook nature of the site and gives it a look people remember. |
+| 2026-12-19 | Silkscreen, VT323 and Ubuntu replace Techna Sans, self-hosted through @fontsource | The chosen look's type. All three are open licences (OFL, UFL) and bundled, so no font comes from a CDN. |
+| 2026-12-19 | Live stream also says how many skies are open | Feeds the ticker ("3 travelers are stargazing"). A count of open connections only, nothing about who. |
 
 ## Pins
 
 Exact versions, shared with the other projects: Node 24, npm 12, react 19.3.1, react-router 8.5.5,
 vite 8.4.4, vitest 5.1.2, tailwindcss 4.3.5, typescript 6.0.3, drizzle-orm 0.45.4, postgres 4.3.0,
-zod 4.6.7, pixi.js 8.24.0, @playwright/test 1.63.0. Bump deliberately, one at a time.
+zod 4.6.7, pixi.js 8.24.0, @playwright/test 1.63.0. Strboard's own: @fontsource/silkscreen,
+@fontsource/vt323 and @fontsource/ubuntu 5.3.1. Bump deliberately, one at a time.
 
 ## Known and accepted
 
@@ -33,5 +37,5 @@ zod 4.6.7, pixi.js 8.24.0, @playwright/test 1.63.0. Bump deliberately, one at a 
 ## Open
 
 - **Newake wordmark font.** The file is "Newake Demo" by Indieground, normally personal use only. Either
-  license it or swap the wordmark font. Techna Sans is SIL OFL and fine.
+  license it or swap the wordmark font. Every other font is openly licensed.
 - **AI safety screen.** Planned as a second screen pass for spam and AI filler; not built yet.

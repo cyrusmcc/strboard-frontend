@@ -26,7 +26,7 @@ export function ReportForm({ starId, onReported }: { starId: number; onReported:
 
   return (
     <form
-      className="flex w-full max-w-md animate-rise flex-col gap-2"
+      className="flex w-full animate-rise flex-col gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         void send();
@@ -45,14 +45,14 @@ export function ReportForm({ starId, onReported }: { starId: number; onReported:
         onChange={(e) => {
           setReason(e.target.value);
         }}
-        className="w-full rounded-bubble border border-ink bg-void p-2 text-sm text-mist placeholder:text-dust focus:border-star-red focus:outline-none"
+        className="frame w-full bg-void p-2 text-sm text-snow placeholder:text-dust focus:border-star-red focus:outline-none"
       />
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={sending} className="rounded-card bg-snow px-4 py-1 font-techna text-sm text-void hover:bg-star-red disabled:opacity-60">
+        <button type="submit" disabled={sending} className="bevel px-3 py-1 text-xs disabled:opacity-60">
           {sending ? 'Sending...' : 'Send report'}
         </button>
         {error && (
-          <p role="alert" className="font-techna text-sm text-star-gold">
+          <p role="alert" className="font-term text-lg text-star-gold">
             {error}
           </p>
         )}

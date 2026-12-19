@@ -29,11 +29,11 @@ export default function Admin({ loaderData }: Route.ComponentProps) {
   const busy = useNavigation().state !== 'idle';
   const { queue } = loaderData;
   return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-6 p-6 font-techna">
+    <main className="mx-auto flex max-w-3xl flex-col gap-6 p-6 font-term text-lg">
       <header className="flex items-center justify-between">
         <h1 className="font-display text-3xl">Star inspectors</h1>
         <Form method="post" action="/admin/logout">
-          <button type="submit" className="text-sm text-star-blue hover:text-snow">
+          <button type="submit" className="bevel px-3 py-1 text-xs">
             Sign out
           </button>
         </Form>
@@ -41,7 +41,7 @@ export default function Admin({ loaderData }: Route.ComponentProps) {
       {queue.length === 0 && <p className="text-haze">Nothing waiting. The sky is clean.</p>}
       <ul className="flex flex-col gap-4">
         {queue.map((item) => (
-          <li key={item.id} className="flex flex-col gap-2 rounded-bubble border border-ink p-4" data-testid="queue-item">
+          <li key={item.id} className="frame flex flex-col gap-2 bg-panel p-4" data-testid="queue-item">
             <div className="flex items-center justify-between text-sm text-haze">
               <span>
                 Star #{item.id} · {item.status === 'held' ? `held (${item.holdReason ?? 'review'})` : 'visible, reported'}
@@ -58,10 +58,10 @@ export default function Admin({ loaderData }: Route.ComponentProps) {
             )}
             <Form method="post" className="flex gap-3">
               <input type="hidden" name="id" value={item.id} />
-              <button type="submit" name="decision" value="approve" disabled={busy} className="rounded-card bg-star-green px-3 py-1 text-sm text-void disabled:opacity-60">
+              <button type="submit" name="decision" value="approve" disabled={busy} className="bevel bg-star-green px-3 py-1 text-xs disabled:opacity-60">
                 Keep in the sky
               </button>
-              <button type="submit" name="decision" value="remove" disabled={busy} className="rounded-card bg-star-red px-3 py-1 text-sm text-void disabled:opacity-60">
+              <button type="submit" name="decision" value="remove" disabled={busy} className="bevel bg-star-red px-3 py-1 text-xs disabled:opacity-60">
                 Take it down
               </button>
             </Form>

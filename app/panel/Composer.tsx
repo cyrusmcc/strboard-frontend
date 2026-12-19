@@ -51,22 +51,22 @@ export function Composer({ replyToId, onSent }: { replyToId: number | null; onSe
         onChange={(e) => {
           setText(e.target.value);
         }}
-        className="w-full rounded-bubble border border-ink bg-void p-3 text-mist placeholder:text-dust focus:border-star-teal focus:outline-none"
+        className="frame w-full bg-void p-3 text-snow placeholder:text-dust focus:border-star-teal focus:outline-none"
       />
       <div className="flex items-center justify-between gap-3">
-        <span className={`font-techna text-xs ${tooShort && length > 0 ? 'text-star-gold' : 'text-dust'}`}>
+        <span className={`font-term text-lg ${tooShort && length > 0 ? 'text-star-gold' : 'text-haze'}`}>
           {length}/{STAR_MAX_LENGTH}
         </span>
         <button
           type="submit"
           disabled={sending}
-          className="rounded-card bg-snow px-4 py-1.5 font-techna text-sm text-void transition-colors hover:bg-star-teal disabled:opacity-60"
+          className="bevel px-4 py-1.5 text-xs disabled:opacity-60"
         >
           {sending ? 'Launching...' : 'Send'}
         </button>
       </div>
       {error && (
-        <p role="alert" className="font-techna text-sm text-star-gold">
+        <p role="alert" className="font-term text-lg text-star-gold">
           {error}
         </p>
       )}

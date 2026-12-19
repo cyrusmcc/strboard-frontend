@@ -3,7 +3,7 @@ import type { StarDetail, StarView } from '~/stars/rules';
 import { viewReducer, type View } from './view';
 
 const star = (id: number): StarView => ({ id, content: `star ${String(id)}`, fromCreator: false, createdAt: '2022-08-06T00:00:00.000Z', replyTo: null });
-const detail = (id: number): StarDetail => ({ ...star(id), replies: [] });
+const detail = (id: number): StarDetail => ({ ...star(id), replies: [], replyCount: 0 });
 const look = { shape: 'comet', tint: 2 } as const;
 
 describe('viewReducer', () => {

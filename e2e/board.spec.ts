@@ -98,11 +98,12 @@ test('the wordmark goes home, and More Info', async ({ page }) => {
   await page.getByRole('button', { name: 'Back' }).click();
   await expect(page.getByText('Hey now space cowboy')).toBeVisible();
   await clickStar(page, 0);
-  await page.getByRole('button', { name: 'Strboard' }).click();
+  await expect(page.getByTestId('star-text')).toBeVisible();
+  await page.getByRole('button', { name: 'Strboard', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
 });
 
 test('catch a random star without the canvas', async ({ page }) => {
-  await page.getByRole('button', { name: 'Catch a random star' }).click();
+  await page.getByRole('button', { name: 'Catch a star' }).click();
   await expect(page.getByTestId('star-text')).toBeVisible();
 });

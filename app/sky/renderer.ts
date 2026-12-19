@@ -20,12 +20,16 @@ export interface PickEvent {
 const MIN_HIT_RADIUS = 22;
 const FADE_IN_SECONDS = 1.2;
 const SHOOT_SECONDS = 1.4;
+// Constellation lines are dotted like a hand-drawn star map; Pixi has no dash, so each line is cut into strokes.
+const DASH = 3;
+const GAP = 4;
 
 export class SkyRenderer {
   readonly app = new Application();
   readonly #layer = new Container();
   readonly #lines = new Graphics();
   readonly #sprites: Sprite[] = [];
+  readonly #drawnLinks: (number | null)[] = [];
   #textures = new Map<StarShape, Texture>();
   #backdrop: TilingSprite | null = null;
   #shooting: { sprite: Sprite; t: number } | null = null;
@@ -79,6 +83,8 @@ export class SkyRenderer {
       this.#shooting = { sprite, t: SHOOT_SECONDS };
     }
 
+    // A constellation star drawn under a drifting one would lose its taps to it: linked stars sit on top.
+    this.#layer.sortableChildren = true;
     this.app.stage.addChild(this.#lines, this.#layer);
     if (this.#shooting) this.app.stage.addChild(this.#shooting.sprite);
     this.model.resize(this.app.screen.width, this.app.screen.height);
@@ -108,6 +114,7 @@ export class SkyRenderer {
     const stars = this.model.stars;
     while (this.#sprites.length < stars.length) this.#sprites.push(this.#makeSprite(this.#sprites.length));
     while (this.#sprites.length > stars.length) this.#sprites.pop()?.destroy();
+    this.#drawnLinks.length = stars.length;
     stars.forEach((star, i) => {
       const sprite = this.#sprites[i];
       if (!sprite) return;
@@ -117,6 +124,8 @@ export class SkyRenderer {
       const pulse = this.calm ? 1 : 1 + Math.sin(this.#time * 1.6 + star.twinkle) * 0.06;
       sprite.scale.set(star.scale * pulse * (star.linkedId !== null ? 0.8 : 1));
       sprite.alpha = Math.min(star.age / FADE_IN_SECONDS, 1);
+      sprite.zIndex = star.linkedId !== null ? 1 : 0;
+      this.#drawnLinks[i] = star.linkedId;
     });
   }
 
@@ -148,9 +157,20 @@ export class SkyRenderer {
     if (!origin) return;
     for (const star of this.model.stars) {
       if (star.linkedId === null) continue;
-      this.#lines.moveTo(origin.x, origin.y).lineTo(star.x, star.y);
+      this.#dash(origin.x, origin.y, star.x, star.y);
     }
-    this.#lines.stroke({ width: 1, color: STAR_TINTS[0].hex, alpha: 0.35 });
+    this.#lines.stroke({ width: 1, color: STAR_TINTS[0].hex, alpha: 0.5 });
+  }
+
+  #dash(x0: number, y0: number, x1: number, y1: number): void {
+    const length = Math.hypot(x1 - x0, y1 - y0);
+    if (length === 0) return;
+    const ux = (x1 - x0) / length;
+    const uy = (y1 - y0) / length;
+    for (let d = 0; d < length; d += DASH + GAP) {
+      const end = Math.min(d + DASH, length);
+      this.#lines.moveTo(x0 + ux * d, y0 + uy * d).lineTo(x0 + ux * end, y0 + uy * end);
+    }
   }
 
   #animateShooting(dt: number): void {
@@ -180,6 +200,15 @@ export class SkyRenderer {
     this.#shooting.t = 0;
     this.#shooting.sprite.visible = true;
     this.#shooting.sprite.rotation = 0.35;
+  }
+
+  /**
+   * The stars as last drawn, in canvas pixels. A star the model has just
+   * added is not clickable until a frame has placed its sprite, so this, not
+   * the model, says where a tap lands.
+   */
+  drawn(): { x: number; y: number; linkedId: number | null }[] {
+    return this.#sprites.map((sprite, i) => ({ x: sprite.x, y: sprite.y, linkedId: this.#drawnLinks[i] ?? null }));
   }
 
   get shooting(): boolean {

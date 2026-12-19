@@ -29,13 +29,13 @@ export async function action({ context, request }: Route.ActionArgs) {
 export default function AdminLogin({ actionData }: Route.ComponentProps) {
   return (
     <main className="flex h-full items-center justify-center p-6">
-      <Form method="post" className="flex w-full max-w-xs flex-col gap-3 font-techna">
+      <Form method="post" className="flex w-full max-w-xs flex-col gap-3 font-term text-lg">
         <h1 className="font-display text-3xl">Star inspectors</h1>
         <label htmlFor="password" className="text-sm text-haze">
           Password
         </label>
-        <input id="password" name="password" type="password" autoComplete="current-password" required className="rounded-bubble border border-ink bg-void p-2 text-snow focus:border-star-teal focus:outline-none" />
-        <button type="submit" className="rounded-card bg-snow py-1.5 text-void hover:bg-star-teal">
+        <input id="password" name="password" type="password" autoComplete="current-password" required className="frame bg-void p-2 font-body text-base text-snow focus:border-star-teal focus:outline-none" />
+        <button type="submit" className="bevel py-1.5 text-xs">
           Sign in
         </button>
         {actionData?.error && (

@@ -43,7 +43,10 @@ export interface StarView {
 }
 
 export interface StarDetail extends StarView {
+  /** The newest few replies, to draw and to open. */
   replies: { id: number; content: string }[];
+  /** Every visible reply, which can be more than are listed. */
+  replyCount: number;
 }
 
 export interface RandomBatch {

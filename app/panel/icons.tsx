@@ -33,23 +33,6 @@ export function TintedStar({
 
 const stroke = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-export function ReplyIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 32 24" className="h-5 w-7">
-      <path {...stroke} d="M14.3 4.1V2c0-.8-.8-1.3-1.4-.8l-6.5 6c-.5.4-.5 1.2 0 1.6l6.5 6c.6.5 1.4 0 1.4-.8v-2h.8c6.8 0 13 4.3 15.8 11 .1-10.2-7.3-18.4-16.6-18.9Z" />
-      <path {...stroke} d="m7.6 1-6.2 6.2c-.5.4-.5 1.2 0 1.7l6.2 6.1" />
-    </svg>
-  );
-}
-
-export function ShareIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
-      <path {...stroke} d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
-    </svg>
-  );
-}
-
 export function MailIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">

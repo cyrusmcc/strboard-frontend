@@ -45,7 +45,7 @@ export function StarSky({ ref, seed, onPick }: { ref: Ref<SkyHandle>; seed: numb
     );
     renderer.current = sky;
     void sky.init(el);
-    const removeHook = installSkyTestHook(model, sky, el);
+    const removeHook = installSkyTestHook(sky, el);
     return () => {
       removeHook();
       sky.destroy();

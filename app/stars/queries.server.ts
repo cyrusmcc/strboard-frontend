@@ -46,11 +46,13 @@ export async function findStar(db: Db, id: number): Promise<StarDetail | null> {
     .where(and(eq(stars.id, id), eq(stars.status, 'visible')))
     .limit(1);
   if (!row) return null;
+  const visibleReplies = and(eq(stars.replyToId, id), eq(stars.status, 'visible'));
   const replies = await db
     .select({ id: stars.id, content: stars.content })
     .from(stars)
-    .where(and(eq(stars.replyToId, id), eq(stars.status, 'visible')))
+    .where(visibleReplies)
     .orderBy(desc(stars.createdAt))
     .limit(MAX_REPLIES_SHOWN);
-  return { ...view(row.star, row.parent), replies };
+  const [counted] = await db.select({ n: count() }).from(stars).where(visibleReplies);
+  return { ...view(row.star, row.parent), replies, replyCount: counted?.n ?? replies.length };
 }

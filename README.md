@@ -7,7 +7,7 @@ First launched in 2022 (Vue and Kotlin); rebuilt in 2026 as one TypeScript app. 
 stars came back with their numbers.
 
 - **App:** React 19 and React Router 8 (framework mode, server rendered)
-- **Sky:** PixiJS 8
+- **Sky:** PixiJS 8, framed in 90s windows (Silkscreen, VT323 and Ubuntu, all self-hosted)
 - **Data:** Postgres with Drizzle
 - **Live:** Server-Sent Events
 - **Tests:** Vitest against real Postgres, and Playwright in Chromium, Firefox and a phone viewport

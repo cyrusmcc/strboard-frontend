@@ -11,6 +11,20 @@ export const STAR_TINTS = [
   { name: 'red', hex: 0xfd5621, css: 'var(--color-star-red)' },
 ] as const;
 
+/** The window chrome and text colours the share card draws with, which cannot read theme.css. */
+export const CARD_COLORS = {
+  void: 0x000000,
+  panel: 0x0d0f14,
+  frameLight: 0x9aa0a6,
+  frameDark: 0x2b2f33,
+  haze: 0xadb5bd,
+  snow: 0xf8f9fa,
+} as const;
+
+export function hexCss(value: number): string {
+  return `#${value.toString(16).padStart(6, '0')}`;
+}
+
 export type TintIndex = number;
 
 export function tintCss(index: TintIndex): string {

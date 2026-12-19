@@ -17,7 +17,7 @@ export function Contact() {
 function Section({ title, paragraphs }: { title: string; paragraphs: string[] }) {
   return (
     <section className="flex flex-col gap-2">
-      <h3 className="font-techna text-lg text-snow">{title}</h3>
+      <h3 className="font-term text-2xl text-snow">{title}</h3>
       {paragraphs.map((p) => (
         <p key={p.slice(0, 32)} className="text-sm leading-relaxed text-mist">
           {p}

@@ -39,7 +39,8 @@ These are the house rules shared with spacion-19, cut to what applies to a small
 - The sky is data (`app/sky/model.ts`, pure and seeded) drawn by `app/sky/renderer.ts`. No
   `Math.random` in the sky; it draws from the seeded `Rng` in `app/lib/rng.ts`.
 - Colours, fonts, radii and motion come from `app/theme/theme.css`. No hex literals in `app/` (lint
-  enforces it); PixiJS and the share card read `STAR_TINTS` from `app/theme/palette.ts`.
+  enforces it); PixiJS and the share card read `STAR_TINTS` and `CARD_COLORS` from `app/theme/palette.ts`,
+  which a test holds to `theme.css`.
 - Group by feature (`stars/`, `sky/`, `panel/`, `safety/`, `admin/`, `live/`, `share/`), not by kind.
 
 ## Testing
