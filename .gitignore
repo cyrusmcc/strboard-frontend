@@ -1,25 +1,12 @@
-.DS_Store
 node_modules
-/dist
-dist
-dist-ssr
-
-# local env files
-*.local
+/build
+/.react-router
+/test-results
+/playwright-report
+/coverage
+.env
 .env.local
 .env.*.local
-
-# Log files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Editor directories and files
-.idea
-.vscode
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.log
+.DS_Store
+Claude outputs/

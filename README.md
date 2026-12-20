@@ -1,11 +1,28 @@
-# strboard-frontend - Anonymous message sharing and exploration
+# Strboard
 
-Submit text to a pool of anonymous messages and explore what others have shared! No registration is required to submit an anonymous message on Strboard.io.
+A sky full of anonymous thoughts from real people. Click a drifting star to read a message, answer it,
+or send one of your own into the sky. No accounts, nothing about you kept.
 
-Built with the Following technologies:
-- Kotlin & Spring on the backend
-- PostgreSQL
-- Typescript with Vue 3 for the frontend
-- Pixi.js WebGL rendering engine for the interactive stars
+First launched in 2022 (Vue and Kotlin); rebuilt in 2026 as one TypeScript app. All 749 original
+stars came back with their numbers.
 
-![image(1)](https://user-images.githubusercontent.com/61042997/196248027-4c3721ec-b877-4caa-ae5a-bcc32a2ca650.png)
+- **App:** React 19 and React Router 8 (framework mode, server rendered)
+- **Sky:** PixiJS 8, framed in 90s windows (Silkscreen, VT323 and Ubuntu, all self-hosted)
+- **Data:** Postgres with Drizzle
+- **Live:** Server-Sent Events
+- **Tests:** Vitest against real Postgres, and Playwright in Chromium, Firefox and a phone viewport
+
+```bash
+nvm use && npm install
+docker compose up -d                # Postgres with dev, test and e2e databases
+cp .env.example .env                # then fill in the secrets
+npm run db:migrate
+npm run dev                         # http://localhost:5274
+npm run verify                      # typecheck, lint, unit, browser tests
+```
+
+Read [CLAUDE.md](CLAUDE.md) before changing code, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it
+fits together, [docs/SETUP.md](docs/SETUP.md) to run and deploy it, and
+[docs/DECISIONS.md](docs/DECISIONS.md) for why it is built this way.
+
+MIT licensed. Contact: dev@cyrusmcc.com.

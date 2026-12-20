@@ -1,43 +1,20 @@
-import { defineConfig } from "vite";
-import vue from "@vitejs/plugin-vue";
-import { join } from "path";
+import { reactRouter } from '@react-router/dev/vite';
+import tailwindcss from '@tailwindcss/vite';
+import { reactCompilerPreset } from '@vitejs/plugin-react';
+import babel from '@rolldown/plugin-babel';
+import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
 
-// https://vitejs.dev/config/
 export default defineConfig({
-
-  plugins: [vue()],
-  base: "./",
-  build: {
-    rollupOptions: {
-      external: [
-      ]
-    }
-  },
+  plugins: [
+    tailwindcss(),
+    // React Compiler through Babel, as in spacion-19. React Router's plugin
+    // owns the React transform; this only adds the compiler pass in front.
+    babel({ presets: [reactCompilerPreset()] }),
+    reactRouter(),
+  ],
   resolve: {
-    alias: {
-      "@": join(__dirname, "src"),
-      "eventsource-polyfill": join(__dirname, "node_modules/sockjs-client/lib/transport/browser/eventsource.js"),
-      "crypto": join(__dirname, "node_modules/sockjs-client/lib/utils/browser-crypto.js"),
-    },
+    alias: { '~': fileURLToPath(new URL('./app', import.meta.url)) },
   },
-  define: { "process.env": {}, "global": {}, },
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `@import "./src/assets/scss/style.scss";`
-      }
-    }
-  },
-  server: {
-    host: true,
-    proxy: {
-      '/api': {
-        target: 'https://strboard.io',
-        changeOrigin: true,
-        secure: false,
-        ws: true,
-      }
-    }
-  },
-
+  server: { port: 5274, strictPort: true },
 });
