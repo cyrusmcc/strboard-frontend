@@ -21,6 +21,7 @@ Why Strboard is built the way it is. Add a row when a decision changes; never de
 | 2026-12-19 | The look is "old web, new sky": bevelled 90s windows, an LCD hit counter, a ticker and 88x31 badges around the same sky | Cyrus picked it from three directions (a glow-up of 2022, this, an observatory chart). It leans into the guestbook nature of the site and gives it a look people remember. |
 | 2026-12-19 | Silkscreen, VT323 and Ubuntu replace Techna Sans, self-hosted through @fontsource | The chosen look's type. All three are open licences (OFL, UFL) and bundled, so no font comes from a CDN. |
 | 2026-12-19 | Live stream also says how many skies are open | Feeds the ticker ("3 travelers are stargazing"). A count of open connections only, nothing about who. |
+| 2026-12-21 | Keep Newake for the wordmark | Cyrus licensed it for Strboard in 2022. |
 
 ## Pins
 
@@ -36,6 +37,4 @@ zod 4.6.7, pixi.js 8.24.0, @playwright/test 1.63.0. Strboard's own: @fontsource/
 
 ## Open
 
-- **Newake wordmark font.** The file is "Newake Demo" by Indieground, normally personal use only. Either
-  license it or swap the wordmark font. Every other font is openly licensed.
 - **AI safety screen.** Planned as a second screen pass for spam and AI filler; not built yet.

@@ -66,7 +66,6 @@ Generate secrets with `openssl rand -base64 48`.
 
 - [ ] `npm run verify` green, including Firefox
 - [ ] `docker build .` succeeds and `/api/health` answers in the container
-- [ ] Newake font licensed or replaced (see DECISIONS.md)
 - [ ] `BLOCKED_WORDS` set
 - [ ] Backups enabled and one restore tested
 - [ ] `docs/RISK_ASSESSMENT.md` reviewed and dated
