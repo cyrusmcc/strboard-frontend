@@ -18,13 +18,18 @@ const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
 const PHONE_PATTERN = /(?:\+?\d[\s.()-]?){9,}\d/;
 const HANDLE_PATTERN = /(?:^|\s)@[a-z0-9_.]{3,}/i;
 
+/**
+ * Each word matches at the start of a word and runs on from there, so "ass"
+ * holds "asshole" but not "classic". Matching anywhere, as in 2022, held
+ * "suspicious" for "spic" and "description" for "script".
+ */
 export function compileWordList(words: readonly string[]): RegExp | null {
   const escaped = words
     .map((w) => w.trim().toLowerCase())
     .filter((w) => w.length > 0)
     .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   if (escaped.length === 0) return null;
-  return new RegExp(`(?:${escaped.join('|')})`, 'i');
+  return new RegExp(`\\b(?:${escaped.join('|')})`, 'i');
 }
 
 export function screenStar(content: string, blocked: RegExp | null): ScreenResult {

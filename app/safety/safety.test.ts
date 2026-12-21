@@ -22,6 +22,12 @@ describe('screenStar', () => {
     expect(screenStar('follow @someone_cool', words).reason).toBe('social handle');
   });
 
+  it('matches a word from its start, so it never fires inside another word', () => {
+    const list = compileWordList(['ass', 'spic']);
+    expect(screenStar('what an asshole', list).reason).toBe('word list');
+    expect(screenStar('a classic, suspicious grass', list).hold).toBe(false);
+  });
+
   it('treats an empty word list as no word list', () => {
     expect(compileWordList(['', '  '])).toBeNull();
     expect(screenStar('anything at all', null).hold).toBe(false);
