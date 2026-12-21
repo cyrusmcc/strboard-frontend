@@ -38,7 +38,7 @@ another project's server.
 | `ADMIN_PASSWORD` | yes | 12+ characters, for `/admin` |
 | `TRUST_PROXY` | in production | `1` behind Coolify's proxy, so the real client address is used for rate limits |
 | `PUBLIC_ORIGIN` | in production | `https://strboard.icdtea.com`. Used in share links and card URLs. |
-| `BLOCKED_WORDS` | recommended | Comma separated. The 2022 list is in the private `starredit` repo, `backend/src/main/resources/swearlist.txt`. |
+| `BLOCKED_WORDS` | recommended | Comma separated; each entry matches from the start of a word, so `ass` holds "asshole" but not "classic". The live list is kept out of this public repo, in the project files beside the deploy notes; it began as the 2022 `swearlist.txt` in the private `starredit` repo. |
 | `PORT` | no | Defaults to 3000 in the image |
 
 Generate secrets with `openssl rand -base64 48`.

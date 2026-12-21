@@ -22,6 +22,8 @@ Why Strboard is built the way it is. Add a row when a decision changes; never de
 | 2026-12-19 | Silkscreen, VT323 and Ubuntu replace Techna Sans, self-hosted through @fontsource | The chosen look's type. All three are open licences (OFL, UFL) and bundled, so no font comes from a CDN. |
 | 2026-12-19 | Live stream also says how many skies are open | Feeds the ticker ("3 travelers are stargazing"). A count of open connections only, nothing about who. |
 | 2026-12-21 | Keep Newake for the wordmark | Cyrus licensed it for Strboard in 2022. |
+| 2026-12-21 | Blocked words match from the start of a word | Matching anywhere, as in 2022, held "suspicious" for one slur and "description" for "script". |
+| 2026-12-21 | The 2022 word list, minus links and identity terms, plus self-harm incitement and a few slurs | Links are already held by the link screen; "homo" and "dyke" would hold queer people describing themselves. Against the 749 visible 2022 stars the list holds two, both fit for review. |
 
 ## Pins
 
