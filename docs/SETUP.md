@@ -45,10 +45,6 @@ Generate secrets with `openssl rand -base64 48`.
 
 ## 3. Deploying on Coolify (Hetzner)
 
-**Required before launch: change the 2022 database password.** It is committed in plain text in the
-private `starredit` repo (`backend/src/main/resources/application.properties`). Shut down or re-password
-that old server.
-
 1. **Database.** In the Coolify project, add a PostgreSQL 17 resource. Turn on scheduled backups (daily,
    keep 14) to your S3-compatible storage. Copy its internal connection URL.
 2. **App.** Add a resource from the GitHub repo `cyrusmcc/strboard`, branch `main`, build pack
@@ -70,7 +66,6 @@ that old server.
 
 - [ ] `npm run verify` green, including Firefox
 - [ ] `docker build .` succeeds and `/api/health` answers in the container
-- [ ] 2022 database password changed
 - [ ] Newake font licensed or replaced (see DECISIONS.md)
 - [ ] `BLOCKED_WORDS` set
 - [ ] Backups enabled and one restore tested
