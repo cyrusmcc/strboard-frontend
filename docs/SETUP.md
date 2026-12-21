@@ -45,20 +45,27 @@ Generate secrets with `openssl rand -base64 48`.
 
 ## 3. Deploying on Coolify (Hetzner)
 
-1. **Database.** In the Coolify project, add a PostgreSQL 17 resource. Turn on scheduled backups (daily,
-   keep 14) to your S3-compatible storage. Copy its internal connection URL.
-2. **App.** Add a resource from the GitHub repo `cyrusmcc/strboard`, branch `main`, build pack
-   **Dockerfile**. Port 3000.
-3. **Environment.** Set every variable in section 2, with `DATABASE_URL` the internal URL from step 1,
-   `TRUST_PROXY=1` and `PUBLIC_ORIGIN=https://strboard.icdtea.com`.
-4. **Domain.** Set `https://strboard.icdtea.com` on the app. Add an `A` record for `strboard` in the
-   icdtea.com DNS pointing at the Hetzner server. Coolify issues the certificate.
-5. **Health check.** The image has one; also set Coolify's to `GET /api/health`.
+As deployed on 2026-12-21: Coolify project `starboard`, app `strboard`.
+
+1. **Database.** Strboard uses the shared private PostgreSQL 17 resource `shared-postgres` (Coolify
+   project `shared`), with its own `strboard` role and database and `CONNECT` revoked from `PUBLIC`.
+   Backups run daily at 03:00 UTC and keep 14. They are stored on the server only until S3 storage is
+   added. The database is never made public.
+2. **App.** A resource from the GitHub repo `cyrusmcc/strboard-frontend`, branch `main`, build pack
+   **Dockerfile**, port 3000. If the repo is renamed, change the app's repository in Coolify too.
+3. **Environment.** Every variable in section 2, with `DATABASE_URL` the shared resource's internal URL
+   for the `strboard` role, `TRUST_PROXY=1` and `PUBLIC_ORIGIN=https://strboard.icdtea.com`.
+4. **Domain.** `https://strboard.icdtea.com` on the app. A wildcard record already points icdtea.com
+   subdomains at the server, so no DNS change is needed. Coolify issues the certificate.
+5. **Health check.** Leave Coolify's own check off: it runs curl or wget, which `node:24-slim` does not
+   have, and it failed the first deploy. The image's `HEALTHCHECK` covers `/api/health`.
 6. **Deploy.** Migrations run on every container start.
-7. **Restore the 2022 stars, once.** Temporarily make the Postgres resource publicly reachable in Coolify
-   (or open an SSH tunnel), then from your machine:
-   `DATABASE_URL=<public url> npm run db:restore -- strboard-backup.sql`. It refuses to run into a
-   database that already has stars. Turn public access off again.
+7. **Restore the 2022 stars, once (done 2026-12-21).** The image has neither `pg_restore` nor
+   `tools/restore`, and the database stays private, so the restore runs on the server: `pg_restore
+   --data-only --table=message -f -` in the Postgres container turns the dump into a plain `COPY` file,
+   `docker cp` puts that file and `tools/restore/` into the app container, and
+   `npx tsx tools/restore/restore.ts <file>` loads it (it accepts a plain dump). It refuses to run into
+   a database that already has stars. Result: 833 stars, 749 visible, 84 held, new stars from 836.
 8. **Smoke test.** Open the site, read a star, send one, open `/admin` and sign in. Check a shared link
    preview at https://cards-dev.x.com/validator or by pasting it into a chat.
 
