@@ -59,7 +59,8 @@ As deployed on 2026-12-21: Coolify project `starboard`, app `strboard`.
    subdomains at the server, so no DNS change is needed. Coolify issues the certificate.
 5. **Health check.** Leave Coolify's own check off: it runs curl or wget, which `node:24-slim` does not
    have, and it failed the first deploy. The image's `HEALTHCHECK` covers `/api/health`.
-6. **Deploy.** Migrations run on every container start.
+6. **Deploy.** Every push to `main` deploys through GitHub's webhook to Coolify, so merging a PR ships it.
+   Migrations run on every container start.
 7. **Restore the 2022 stars, once (done 2026-12-21).** The image has neither `pg_restore` nor
    `tools/restore`, and the database stays private, so the restore runs on the server: `pg_restore
    --data-only --table=message -f -` in the Postgres container turns the dump into a plain `COPY` file,
