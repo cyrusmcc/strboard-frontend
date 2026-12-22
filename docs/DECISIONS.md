@@ -24,6 +24,7 @@ Why Strboard is built the way it is. Add a row when a decision changes; never de
 | 2026-12-21 | Keep Newake for the wordmark | Cyrus licensed it for Strboard in 2022. |
 | 2026-12-21 | Blocked words match from the start of a word | Matching anywhere, as in 2022, held "suspicious" for one slur and "description" for "script". |
 | 2026-12-21 | The 2022 word list, minus links and identity terms, plus self-harm incitement and a few slurs | Links are already held by the link screen; "homo" and "dyke" would hold queer people describing themselves. Against the 749 visible 2022 stars the list holds two, both fit for review. |
+| 2026-12-22 | The site's own host is in `allowedActionOrigins` | Traefik ends TLS and react-router-serve does not trust forwarded headers, so the server sees `http://` while browsers send an `https://` Origin. React Router's cross-site check refused the admin sign-in and moderation forms until the host was listed. Star posts go to `/api` routes, which the check does not cover. |
 
 ## Pins
 

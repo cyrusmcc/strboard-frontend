@@ -56,7 +56,9 @@ As deployed on 2026-12-21: Coolify project `starboard`, app `strboard`.
 3. **Environment.** Every variable in section 2, with `DATABASE_URL` the shared resource's internal URL
    for the `strboard` role, `TRUST_PROXY=1` and `PUBLIC_ORIGIN=https://strboard.icdtea.com`.
 4. **Domain.** `https://strboard.icdtea.com` on the app. A wildcard record already points icdtea.com
-   subdomains at the server, so no DNS change is needed. Coolify issues the certificate.
+   subdomains at the server, so no DNS change is needed. Coolify issues the certificate. The host
+   is also listed in `allowedActionOrigins` in `react-router.config.ts`; a new domain goes there
+   too, or React Router refuses the admin forms as cross-site.
 5. **Health check.** Leave Coolify's own check off: it runs curl or wget, which `node:24-slim` does not
    have, and it failed the first deploy. The image's `HEALTHCHECK` covers `/api/health`.
 6. **Deploy.** Every push to `main` deploys through GitHub's webhook to Coolify, so merging a PR ships it.
