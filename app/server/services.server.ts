@@ -22,17 +22,21 @@ export interface Services {
 export const servicesContext = createContext<Services>();
 
 export function createServices(env: Env): Services {
-  const { db, close } = createDb(env.DATABASE_URL);
+  const { db, close: closeDb } = createDb(env.DATABASE_URL);
+  const live = new LiveBus();
   return {
     env,
     db,
-    live: new LiveBus(),
+    live,
     proof: new ProofOfWork(env.APP_SECRET, [env.POW_COUNTER_MIN, env.POW_COUNTER_MAX]),
     postLimit: new RateLimiter(5, 10 * 60_000),
     reportLimit: new RateLimiter(10, 60 * 60_000),
     loginLimit: new RateLimiter(5, 15 * 60_000),
     blockedWords: compileWordList(env.BLOCKED_WORDS.split(',')),
-    close,
+    close: () => {
+      live.close();
+      return closeDb();
+    },
   };
 }
 
@@ -41,6 +45,15 @@ export function createServices(env: Env): Services {
 let processServices: Services | undefined;
 
 export function getProcessServices(): Services {
-  processServices ??= createServices(readEnv(process.env));
+  if (!processServices) {
+    const services = createServices(readEnv(process.env));
+    // react-router-serve closes its HTTP server on these signals but cannot see
+    // the live streams or the pool. Ending both lets Node exit on its own, so a
+    // deploy's old container stops in moments instead of at Docker's kill.
+    for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+      process.once(signal, () => void services.close());
+    }
+    processServices = services;
+  }
   return processServices;
 }
