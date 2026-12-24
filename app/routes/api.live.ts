@@ -23,18 +23,23 @@ export async function loader({ context, request }: Route.LoaderArgs) {
         controller.enqueue(encoder.encode(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`));
       };
       send({ type: 'count', total });
-      const unsubscribe = live.subscribe(send);
       const heartbeat = setInterval(() => {
         controller.enqueue(encoder.encode(': keep-alive\n\n'));
       }, HEARTBEAT_MS);
+      let open = true;
+      const finish = () => {
+        if (!open) return;
+        open = false;
+        cleanup();
+        controller.close();
+      };
+      let unsubscribe: () => void = () => undefined;
       cleanup = () => {
         clearInterval(heartbeat);
         unsubscribe();
       };
-      request.signal.addEventListener('abort', () => {
-        cleanup();
-        controller.close();
-      });
+      unsubscribe = live.subscribe(send, finish);
+      request.signal.addEventListener('abort', finish);
     },
     cancel() {
       cleanup();

@@ -70,6 +70,11 @@ also announces `watchers`, the number of open streams, whenever one opens or clo
 Strboard is one container. A second replica would need the bus and the rate limiters moved to Postgres
 (`LISTEN/NOTIFY` and a table).
 
+On SIGTERM the bus closes, which ends every open stream, and the database pool drains. Otherwise
+an open stream holds `react-router-serve`'s server close and the pool keeps Node alive, and on a
+deploy the old container answers until Docker kills it. The Dockerfile `exec`s the server for the
+same reason: a shell as PID 1 never passes the signal on.
+
 ## Safety, in order
 
 1. Proof of work on every send and report (self-hosted ALTCHA protocol, single use per challenge).

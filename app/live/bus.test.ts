@@ -30,4 +30,17 @@ describe('LiveBus', () => {
     expect(watching(a)).toEqual([1, 2, 1]);
     expect(watching(b)).toEqual([2]);
   });
+
+  it('ends every open stream on close and ends any that join after', () => {
+    const bus = new LiveBus();
+    const ended: string[] = [];
+    bus.subscribe(() => undefined, () => ended.push('a'));
+    const stopB = bus.subscribe(() => undefined, () => ended.push('b'));
+    stopB();
+    bus.close();
+    bus.subscribe(() => undefined, () => ended.push('late'));
+    bus.publish({ type: 'count', total: 1 });
+    expect(ended).toEqual(['a', 'late']);
+    expect(bus.size).toBe(0);
+  });
 });
