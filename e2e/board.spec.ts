@@ -95,6 +95,7 @@ test('the wordmark goes home, and More Info', async ({ page }) => {
   await page.getByRole('button', { name: 'More Info' }).click();
   await expect(page.getByRole('heading', { name: 'Privacy Policy' })).toBeVisible();
   await expect(page.getByText('Your IP address itself is never stored.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'findahelpline.com' })).toHaveAttribute('href', 'https://findahelpline.com');
   await page.getByRole('button', { name: 'Back' }).click();
   await expect(page.getByText('Hey now space cowboy')).toBeVisible();
   await clickStar(page, 0);

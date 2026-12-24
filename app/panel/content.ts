@@ -5,6 +5,9 @@ export const CONTACT = {
   twitter: 'icdteas',
 } as const;
 
+/** Free, confidential support lines by country, for anyone reading or writing something heavy. */
+export const SUPPORT_URL = 'https://findahelpline.com';
+
 export const WELCOME =
   "Hey now space cowboy, you don't look like you're from around these parts. Welcome to Strboard, an intergalactic hub where travelers from all over the known universe come together to share passing thoughts and concerns with each other. Click a star to read a message, or click the \"New Star\" button to create one of your own!";
 
