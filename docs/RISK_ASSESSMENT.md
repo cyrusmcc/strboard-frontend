@@ -24,9 +24,8 @@ images, no links shown (a star with a link is held), no direct messages, no prof
 | Spam and bots | High without controls | Proof of work, per-sender rate limits, links held, text only |
 | Grooming or contact with children | Low | No direct messages, profiles or contact details shown; contact details are held; 13+ terms |
 | Illegal images (CSAM) | None | Text only; no uploads of any kind |
-| Self-harm content | Low to medium | Reports and review; see open item |
+| Self-harm content | Low to medium | Reports and review; "kys" and "kill yourself" are on the word list; More Info links free support lines (findahelpline.com) |
 
-## Open items
+## Review target
 
-- Add a short support line (for example a crisis line link) on stars removed for self-harm content.
-- Decide a target time for reviewing held stars (suggest within 48 hours).
+Held stars and reports are reviewed in `/admin` within 48 hours.

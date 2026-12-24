@@ -1,4 +1,4 @@
-import { CONTACT } from './content';
+import { CONTACT, SUPPORT_URL } from './content';
 import { MailIcon, XLogoIcon } from './icons';
 
 export function Contact() {
@@ -31,6 +31,13 @@ export function MoreInfo() {
   return (
     <div className="flex animate-rise flex-col gap-6">
       <Contact />
+      <p className="frame bg-void p-3 text-sm leading-relaxed text-mist">
+        Having a hard time? You are not alone. Find free, confidential support in your country at{' '}
+        <a href={SUPPORT_URL} target="_blank" rel="noreferrer" className="text-star-teal hover:text-snow">
+          findahelpline.com
+        </a>
+        .
+      </p>
       <Section
         title="Terms and Conditions"
         paragraphs={[
